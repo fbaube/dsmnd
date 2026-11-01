@@ -11,16 +11,16 @@ func DescriptorFor[T ~string](s T) (TypeType, Datum) {
 */
 
 func DescriptorFor[T ~string](s T) (TypeType, Datum) {
-     df, ok := sftMap[SemanticFieldType(s)]
-     if !ok {
+     df,ok := sftMap[SemanticFieldType(s)]
+     if ok {
      	return TT_SEMFIELD, Datum(df)
 	}
-     dl, ok := sltMap[SemanticListType(s)]
-     if !ok {
+     dl,ok := sltMap[SemanticListType(s)]
+     if ok {
      	return TT_SEMLIST, Datum(dl)
 	}
-     dc, ok := sctMap[SemanticClxnType(s)]
-     if !ok {
+     dc,ok := sctMap[SemanticClxnType(s)]
+     if ok {
      	return TT_SEMCLXN, Datum(dc)
 	}
      println("No descriptor found for:", s)
