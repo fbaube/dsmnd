@@ -84,6 +84,7 @@ const(
         // KEYS (3)
         SFT_PRKEY = SemanticFieldType("prkey")
         SFT_FRKEY = SemanticFieldType("frkey")
+        SFT_U7KEY = SemanticFieldType("u7key")
         SFT_CXKEY = SemanticFieldType("cxkey")
 	// DYTM: DATE AND/OR TIME (6) 
         SFT_DATIM = SemanticFieldType("datim") // ISO-8601 timestamp 
@@ -133,7 +134,7 @@ var SemanticFieldDescriptors = []SemanticFieldDescriptor{
 {BDT_NIL.DT(),  SFT_NIL.S(),   "nil", "NOT-FOUND"}, 
 // ONE-OFFS (4) 
 {BDT_FLOT.DT(), SFT_FLOAT.S(), "Float", "Generic FP number, size unspecified"},
-{BDT_BLOB.DT(), SFT_BLOB_.S(), "Blob", "Binary large object (program / data"},
+{BDT_BLOB.DT(), SFT_BLOB_.S(), "Blob", "Binary large object (prog/data/uuid"},
 {BDT_NULL.DT(), SFT_NULL_.S(), "Null", "Generic Not-a-value"}, 
 {BDT_INTG.DT(), SFT_BOOL_.S(), "Boolean", "Boolean (0|1)"},
 // INTEGERS (4)
@@ -162,6 +163,7 @@ var SemanticFieldDescriptors = []SemanticFieldDescriptor{
 // KEYS (3)
 {BDT_KEYY.DT(), SFT_PRKEY.S(), "Pri.key", "Primary table key (unique, non-NULL, int64"},
 {BDT_KEYY.DT(), SFT_FRKEY.S(), "For.key", "Foreign table key (int64)"},
+{BDT_KEYY.DT(), SFT_U7KEY.S(), "Uv7.key",  "UUIDv7 table key (byte[16])"},
 {BDT_KEYY.DT(), SFT_CXKEY.S(), "Complex for.key", "Complex for.key (e.g. 1/n to other table)"}, 
 // DYTM/DATETIME (6)
 {BDT_DYTM.DT(), SFT_DATIM.S(), "Date & time", "Timestamp (day+time ISO-8601/RFC-3339)"},
