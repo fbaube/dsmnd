@@ -52,18 +52,18 @@ func init() {
 }
 
 const(
-	// ONE-OFFS 
-	SFT_NIL   = SemanticFieldType("nil")
+	 // ONE-OFFS 
+	    SFT_NIL   = SemanticFieldType("nil")
         SFT_BOOL_ = SemanticFieldType("bool_")
         SFT_FLOAT = SemanticFieldType("float")
         SFT_BLOB_ = SemanticFieldType("blob_")
         SFT_NULL_ = SemanticFieldType("null_")
-        // INTEGERS (4) (also needs BYTE_, LONG_ ?)
+     // INTEGERS (4) (also needs BYTE_, LONG_ ?)
         SFT_INTEG = SemanticFieldType("integ")
         SFT_COUNT = SemanticFieldType("count")
-	SFT_EUPNS = SemanticFieldType("eupns") // EU pennies (eurocents, 0.01€) 
-	SFT_USPNS = SemanticFieldType("uspns") // US pennies (cents, ¢₵, 0.01$)
-        // TEXTS (10) 
+	    SFT_EUPNS = SemanticFieldType("eupns") // EU pennies (eurocents, 0.01€) 
+	    SFT_USPNS = SemanticFieldType("uspns") // US pennies (cents, ¢₵, 0.01$)
+     // TEXTS (10) 
         SFT_STRNG = SemanticFieldType("strng")
         SFT_TOKEN = SemanticFieldType("token")
         SFT_FTEXT = SemanticFieldType("ftext")
@@ -75,25 +75,28 @@ const(
         SFT_MCFMT = SemanticFieldType("mcfmt")
         SFT_QTEXT = SemanticFieldType("qtext")
         SFT_0TEXT = SemanticFieldType("0text")
-	// TEXT-BASED MISC. (5)
+	 // TEXT-BASED MISC. (5)
         SFT_FONUM = SemanticFieldType("fonum")
         SFT_EMAIL = SemanticFieldType("email")
         SFT_FPATH = SemanticFieldType("fpath")
         SFT_URLIN = SemanticFieldType("urlin")
         SFT_SEMVR = SemanticFieldType("semvr")
-        // KEYS (3)
+     // KEYS (3)
         SFT_PRKEY = SemanticFieldType("prkey")
         SFT_FRKEY = SemanticFieldType("frkey")
-        SFT_U7KEY = SemanticFieldType("u7key")
+        SFT_U7KEY = SemanticFieldType("u7key") // UUID used as primary key 
         SFT_CXKEY = SemanticFieldType("cxkey")
-	// DYTM: DATE AND/OR TIME (6) 
+     // NON-KEY UUIDs (2) 
+        SFT_UUID7 = SemanticFieldType("uuid7") //  not nullable, not a pri.key 
+        SFT_UUIDN = SemanticFieldType("uuidn") // UUID nullable: how is TBD 
+ 	 // DYTM: DATE AND/OR TIME (6) 
         SFT_DATIM = SemanticFieldType("datim") // ISO-8601 timestamp 
-	SFT_DATE_ = SemanticFieldType("date_") // date only 
-	SFT_DDWWM = SemanticFieldType("ddwmm") // using ISO week number 
-	SFT_TIME_ = SemanticFieldType("time_") // time only (e.g. for recurring) 
-	SFT_SESON = SemanticFieldType("seson") // season 
-	SFT_DYPRT = SemanticFieldType("dyprt") // day part
-	// FSYS: FILE SYSTEM ITEMS (4) 
+	    SFT_DATE_ = SemanticFieldType("date_") // date only 
+	    SFT_DDWWM = SemanticFieldType("ddwmm") // using ISO week number 
+	    SFT_TIME_ = SemanticFieldType("time_") // time only (e.g. for recurring) 
+	    SFT_SESON = SemanticFieldType("seson") // season 
+	    SFT_DYPRT = SemanticFieldType("dyprt") // day part
+	 // FSYS: FILE SYSTEM ITEMS (4) 
         SFT_FSDIR = SemanticFieldType("fsdir") // directory (ulist/olist) 
         SFT_FSFIL = SemanticFieldType("fsfil") // file (has content) 
         SFT_FSYML = SemanticFieldType("fsyml") // symbolic link (ln -s)
@@ -163,8 +166,11 @@ var SemanticFieldDescriptors = []SemanticFieldDescriptor{
 // KEYS (3)
 {BDT_KEYY.DT(), SFT_PRKEY.S(), "Pri.key", "Primary table key (unique, non-NULL, int64"},
 {BDT_KEYY.DT(), SFT_FRKEY.S(), "For.key", "Foreign table key (int64)"},
-{BDT_KEYY.DT(), SFT_U7KEY.S(), "Uv7.key",  "UUIDv7 table key (byte[16])"},
-{BDT_KEYY.DT(), SFT_CXKEY.S(), "Complex for.key", "Complex for.key (e.g. 1/n to other table)"}, 
+{BDT_KEYY.DT(), SFT_U7KEY.S(), "Uv7.key",  "UUIDv7 table key (byte[16]) array"},
+{BDT_KEYY.DT(), SFT_CXKEY.S(), "Cx for.key", "Complex for.key (e.g. 1/n to other table)"}, 
+// NON-KEY UUIDs (2) 
+{BDT_KEYY.DT(), SFT_UUID7.S(), "UUID",       "UUIDv7 non-key (byte[16])"},
+{BDT_KEYY.DT(), SFT_UUIDN.S(), "UUID nulbl", "UUIDv7 nullable (byte[16])"},
 // DYTM/DATETIME (6)
 {BDT_DYTM.DT(), SFT_DATIM.S(), "Date & time", "Timestamp (day+time ISO-8601/RFC-3339)"},
 {BDT_DYTM.DT(), SFT_DATE_.S(), "Date", "Date only, no time"},
